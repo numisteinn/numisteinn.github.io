@@ -119,7 +119,7 @@ const search = () => {
 const worlds = {}
 const SHAPES = [['Galaxy', 3], ['Rings', 1], ['Clusters', 0], ['Uniform', 2]]
 let world, shape, alpha = 0.1, spot = [0, 0]
-let motion = '', clock = 0, flight = 0, close = true
+let motion = '', clock = 0, flight = 0, close = false
 let camera = [0, 0], zoom = 1, last = 0, frame = 0
 const maps = [...document.querySelectorAll('section')].map((el, i) => {
   const canvas = el.querySelector('canvas')
@@ -348,7 +348,7 @@ setShape(3)
 spot = world.home
 camera = [world.x, world.y]
 search()
-if (matchMedia('(prefers-reduced-motion: reduce)').matches) { clock = end(); zoom = 3.2; camera = spot; run('') } else replay()
+if (matchMedia('(prefers-reduced-motion: reduce)').matches) { clock = end(); run('') } else replay()
 new ResizeObserver(ask).observe(document.querySelector('main'))
 </script>
 </body>
